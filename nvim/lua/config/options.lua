@@ -18,3 +18,27 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.fn.setreg("l", "yoconsole.log('" .. esc .. "pa:" .. esc .. "la, " .. esc .. "pl")
   end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "qf",
+  callback = function()
+    vim.keymap.set("n", "dd", function()
+      local line = vim.fn.line(".")
+      local qflist = vim.fn.getqflist()
+
+      -- Remove the current line from quickfix list
+      table.remove(qflist, line)
+
+      -- Update the quickfix list
+      vim.fn.setqflist(qflist, "r")
+
+      -- Move cursor to appropriate position
+      local new_line = math.min(line, #qflist)
+      if new_line > 0 then
+        vim.fn.cursor(new_line, 1)
+      end
+    end, { buffer = true, desc = "Delete quickfix entry" })
+  end,
+})
+
+vim.g.lazyvim_rust_diagnostics = "rust-analyzer"
