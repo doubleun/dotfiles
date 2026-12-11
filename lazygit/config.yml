@@ -1,0 +1,38 @@
+git:
+  diffRenderers:
+    - name: delta
+      command: delta --{{colorScheme}} --paging=never --line-numbers
+
+    - name: default
+      type: rawGit
+
+customCommands:
+  - key: '<c-t>'
+    context: 'files'
+    description: 'Review uncommitted changes with file tree'
+    command: 'git --no-pager diff --no-ext-diff --no-textconv --color=always HEAD -- | diffnav'
+    output: terminal
+
+  - key: '<c-t>'
+    context: 'commits'
+    description: 'Review selected commit with file tree'
+    command: 'git --no-pager show --no-ext-diff --no-textconv --format= --color=always {{.SelectedLocalCommit.Sha}} -- | diffnav'
+    output: terminal
+
+  - key: '<c-t>'
+    context: 'localBranches'
+    description: 'Compare branches with diffnav'
+    prompts:
+      - type: 'input'
+        key: 'BaseBranch'
+        title: 'Compare selected branch against which base branch?'
+        initialValue: '{{.CheckedOutBranch.Name}}'
+        suggestions:
+          preset: 'branches'
+    command: >-
+      git --no-pager diff
+      --no-ext-diff --no-textconv --color=always
+      {{.Form.BaseBranch | quote}}
+      {{.SelectedLocalBranch.Name | quote}}
+      -- | diffnav
+    output: terminal

@@ -8,9 +8,9 @@ return {
 
         ["*"] = { "cspell" },
       },
-      cspell = {
-        config = {
-          config_file = vim.fn.expand("~/.config/nvim/cspell.json"),
+      linters = {
+        cspell = {
+          prepend_args = { "--config", vim.fn.stdpath("config") .. "/cspell.json" },
         },
       },
     },

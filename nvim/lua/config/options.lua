@@ -9,6 +9,9 @@ vim.g.autoformat = true
 
 -- vim.diagnostic.config({ virtual_lines = { current_line = true } })
 
+vim.opt.encoding = "utf-8"
+vim.opt.fileencoding = "utf-8"
+
 -- CUSTOM_MACROS --
 local esc = vim.api.nvim_replace_termcodes("<Esc>", true, true, true)
 
@@ -42,3 +45,17 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.g.lazyvim_rust_diagnostics = "rust-analyzer"
+
+-- SSH clipboard
+vim.opt.clipboard = "unnamedplus"
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = {
+    ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+  },
+}

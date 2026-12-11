@@ -1,0 +1,33 @@
+-- return {
+--   "Root-lee/screensaver.nvim",
+--   event = "VimEnter",
+--   keys = {
+--     { "<leader>scs", "<cmd>ScreensaverStart<CR>", desc = "Start Screensaver" },
+--   },
+--   animations = {
+--     "matrix",
+--     "rain",
+--     "game_of_life",
+--     "move_left",
+--     "move_right",
+--     "scramble",
+--     "random_case",
+--     "bounce",
+--     "starfield",
+--     "pipes",
+--     "fire",
+--     "snow",
+--     "zoo",
+--   },
+--   opts = {
+--     -- Timeout in minutes before the screensaver starts automatically
+--     timeout = 5,
+--
+--     -- Choose your default animation
+--     -- Options include: "matrix", "rain", "game_of_life", "snow", "fire", etc.
+--     -- animation = "matrix",
+--
+--     -- Keymap configurations
+--     -- Triggers manual activation or exits cleanly
+--   },
+-- }
